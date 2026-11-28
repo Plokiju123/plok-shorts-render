@@ -39,7 +39,7 @@ jobs:
             render.mjs package.json finish5.sh frames-5fps.txt subtitle.ass
             mix_raw.wav voice.wav script.txt judul-hashtag-deskripsi.txt
             audio.py make_subs.py timing.py sheet.py
-            web/index.html web/main.js web/lib/three.module.js
+            web/index.html web/main.js web/toon.js web/paint.js web/story.js web/lib/three.module.js
           )
           missing=0
           for file in "${required[@]}"; do

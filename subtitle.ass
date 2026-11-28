@@ -1,0 +1,103 @@
+[Script Info]
+Title: Scout, Anjing Pelacak Kucing yang Hilang
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,54,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,2,0,2,40,40,150,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.19,0:00:02.47,Default,,0,0,0,,Seekor kucing hilang dua minggu\Nlebih,
+
+Dialogue: 0,0:00:02.75,0:00:06.36,Default,,0,0,0,,namun seekor anjing melacaknya di\Njalanan yang tampak kosong.
+
+Dialogue: 0,0:00:06.60,0:00:07.00,Default,,0,0,0,,Di Leek,
+
+Dialogue: 0,0:00:07.20,0:00:08.03,Default,,0,0,0,,Staffordshire,
+
+Dialogue: 0,0:00:08.34,0:00:11.17,Default,,0,0,0,,Ripley si kucing milik teman\NMarilyn sudah menghilang
+
+Dialogue: 0,0:00:11.22,0:00:12.34,Default,,0,0,0,,lebih dari dua minggu.
+
+Dialogue: 0,0:00:12.56,0:00:14.87,Default,,0,0,0,,Marilyn Gilchrist kini\Nmengandalkan Scout,
+
+Dialogue: 0,0:00:15.30,0:00:16.50,Default,,0,0,0,,anjing Staffordshire Bull
+
+Dialogue: 0,0:00:16.55,0:00:19.10,Default,,0,0,0,,Terrier yang pernah ia ambil\Nsebagai foster.
+
+Dialogue: 0,0:00:19.43,0:00:23.04,Default,,0,0,0,,Scout dulu ditemukan terlantar\Nsaat lockdown Covid pertama,
+
+Dialogue: 0,0:00:23.36,0:00:24.93,Default,,0,0,0,,berumur sekitar dua belas bulan,
+
+Dialogue: 0,0:00:25.26,0:00:25.61,Default,,0,0,0,,kurus,
+
+Dialogue: 0,0:00:25.84,0:00:26.71,Default,,0,0,0,,dan sakit kulit.
+
+Dialogue: 0,0:00:27.11,0:00:30.64,Default,,0,0,0,,Marilyn lalu melatihnya mengikuti\Njejak bau di The Canine
+
+Dialogue: 0,0:00:30.69,0:00:31.35,Default,,0,0,0,,School of Trailing.
+
+Dialogue: 0,0:00:31.72,0:00:35.15,Default,,0,0,0,,Banyak orang meragukan seekor\Nanjing sanggup menemukan kucing
+
+Dialogue: 0,0:00:35.20,0:00:36.52,Default,,0,0,0,,yang sudah hilang dua minggu.
+
+Dialogue: 0,0:00:36.84,0:00:40.30,Default,,0,0,0,,Biasanya manusia mencari kucing\Nhilang dengan mata melotot,
+
+Dialogue: 0,0:00:40.70,0:00:41.08,Default,,0,0,0,,poster,
+
+Dialogue: 0,0:00:41.35,0:00:42.98,Default,,0,0,0,,dan teriakan nama sampai serak.
+
+Dialogue: 0,0:00:43.39,0:00:46.93,Default,,0,0,0,,Marilyn hanya menyodorkan alas\Ntidur Ripley untuk dicium Scout.
+
+Dialogue: 0,0:00:47.34,0:00:50.10,Default,,0,0,0,,Seketika Scout memimpin melewati\Ntembok,
+
+Dialogue: 0,0:00:50.42,0:00:51.22,Default,,0,0,0,,menembus taman,
+
+Dialogue: 0,0:00:51.51,0:00:52.80,Default,,0,0,0,,menyeberangi rel kereta,
+
+Dialogue: 0,0:00:53.06,0:00:54.27,Default,,0,0,0,,dan menyeberangi kanal.
+
+Dialogue: 0,0:00:54.76,0:00:55.16,Default,,0,0,0,,Namun,
+
+Dialogue: 0,0:00:55.44,0:00:58.59,Default,,0,0,0,,langkahnya mendadak berhenti tepat\Ndi sebuah gang sempit.
+
+Dialogue: 0,0:00:59.11,0:00:59.49,Default,,0,0,0,,Tunggu,
+
+Dialogue: 0,0:00:59.82,0:01:01.22,Default,,0,0,0,,Ripley tidak ada di sana,
+
+Dialogue: 0,0:01:01.63,0:01:03.61,Default,,0,0,0,,lalu kenapa Scout berhenti di\Nsitu?
+
+Dialogue: 0,0:01:04.08,0:01:04.68,Default,,0,0,0,,Ternyata,
+
+Dialogue: 0,0:01:04.97,0:01:06.54,Default,,0,0,0,,jejak bau itu seperti peta
+
+Dialogue: 0,0:01:06.59,0:01:09.05,Default,,0,0,0,,tak terlihat yang hanya bisa\Ndibaca oleh hidung.
+
+Dialogue: 0,0:01:09.55,0:01:11.82,Default,,0,0,0,,Saat manusia hanya melihat jalanan\Nkosong,
+
+Dialogue: 0,0:01:12.16,0:01:14.65,Default,,0,0,0,,hidung Scout membaca jalur\Npelarian Ripley.
+
+Dialogue: 0,0:01:15.11,0:01:18.13,Default,,0,0,0,,Marilyn pun menyuruh pemilik\Nkucing mencari di area itu.
+
+Dialogue: 0,0:01:18.60,0:01:19.79,Default,,0,0,0,,Empat minggu kemudian,
+
+Dialogue: 0,0:01:20.10,0:01:23.53,Default,,0,0,0,,Ripley ditemukan selamat lebih\Njauh ke arah yang ditunjuk Scout.
+
+Dialogue: 0,0:01:23.94,0:01:27.51,Default,,0,0,0,,Scout pun mendapat medali\Nkehormatan anjing dari Service
+
+Dialogue: 0,0:01:27.56,0:01:31.08,Default,,0,0,0,,Dogs UK dan National Foundation\Nfor Retired Service Animals.
+
+Dialogue: 0,0:01:31.59,0:01:34.41,Default,,0,0,0,,Ia juga mendapat camilan ekstra\Ndan mainan baru.
+
+Dialogue: 0,0:01:34.92,0:01:38.24,Default,,0,0,0,,Manusia sibuk menatap jalanan\Nkosong dengan mata terbuka.
+
+Dialogue: 0,0:01:38.70,0:01:39.17,Default,,0,0,0,,Padahal,
+
+Dialogue: 0,0:01:39.50,0:01:42.21,Default,,0,0,0,,hanya hidung yang mampu membaca\Njejak tak terlihat.
+

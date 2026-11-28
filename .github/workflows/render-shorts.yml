@@ -1,0 +1,126 @@
+name: Render Shorts (5fps)
+
+on:
+  workflow_dispatch:
+    inputs:
+      frame_range:
+        description: Sampled 5fps frame indices (0-513 full video; 0-99 smoke test)
+        required: true
+        default: "0-99"
+        type: string
+      fps:
+        description: Only 5fps is currently supported by finish5.sh
+        required: true
+        default: 5
+        type: number
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Fail fast on unsupported fps
+        env:
+          FPS: ${{ inputs.fps }}
+        run: |
+          if [[ "$FPS" != "5" ]]; then
+            echo "ERROR: fps=$FPS is unsupported; finish5.sh encodes at 5fps only. Set fps to 5." >&2
+            exit 1
+          fi
+          STEP=$((30 / FPS))
+          echo "Supported fps=$FPS; source-frame step=$STEP."
+
+      - name: Check required project files
+        run: |
+          required=(
+            render.mjs package.json finish5.sh frames-5fps.txt subtitle.ass
+            mix_raw.wav voice.wav script.txt judul-hashtag-deskripsi.txt
+            audio.py make_subs.py timing.py sheet.py
+            web/index.html web/main.js web/lib/three.module.js
+          )
+          missing=0
+          for file in "${required[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "ERROR: required file missing: $file" >&2
+              missing=1
+            fi
+          done
+          if [[ "$missing" -ne 0 ]]; then exit 1; fi
+          echo "All required render and finish files are present."
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install ffmpeg and metric-compatible fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Render sampled frame range
+        env:
+          FRAME_RANGE: ${{ inputs.frame_range }}
+          FPS: ${{ inputs.fps }}
+        run: |
+          if [[ ! "$FRAME_RANGE" =~ ^[0-9]+-[0-9]+$ ]]; then
+            echo "ERROR: frame_range must be two sampled indices in START-END form, such as 0-99." >&2
+            exit 1
+          fi
+          START=${FRAME_RANGE%-*}
+          END=${FRAME_RANGE#*-}
+          if (( START > END || END > 513 )); then
+            echo "ERROR: frame_range must satisfy 0 <= START <= END <= 513." >&2
+            exit 1
+          fi
+          STEP=$((30 / FPS))
+          SOURCE_START=$((START * STEP))
+          SOURCE_END=$((END * STEP))
+          echo "Sampled frames $START-$END map to source frames $SOURCE_START-$SOURCE_END (step $STEP)."
+          node render.mjs frames "$SOURCE_START-$SOURCE_END" "$STEP"
+
+      - name: Build finish list for selected sampled frames
+        env:
+          FRAME_RANGE: ${{ inputs.frame_range }}
+        run: |
+          START=${FRAME_RANGE%-*}
+          END=${FRAME_RANGE#*-}
+          awk -F, -v start="$START" -v end="$END" '
+            {
+              for (i = 1; i <= NF; i++) {
+                if (i - 1 >= start && i - 1 <= end) {
+                  gsub(/[[:space:]]/, "", $i)
+                  printf "%s%s", separator, $i
+                  separator = ","
+                  count++
+                }
+              }
+            }
+            END {
+              print ""
+              if (count != end - start + 1) exit 1
+            }
+          ' frames-5fps.txt > "$RUNNER_TEMP/frames-5fps-partial.txt"
+          echo "Prepared $(awk -F, '{print NF}' "$RUNNER_TEMP/frames-5fps-partial.txt") sampled frame entries."
+
+      - name: Encode video and create QA sheet
+        run: bash finish5.sh "Scout-Anjing-Pelacak-Kucing-5fps-GitHub-Actions" "$RUNNER_TEMP/frames-5fps-partial.txt"
+
+      - name: Upload MP4 and QA sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: scout-shorts-render
+          path: |
+            out/Scout-Anjing-Pelacak-Kucing-5fps-GitHub-Actions.mp4
+            out/qa_sheet.jpg
+          if-no-files-found: error
+          retention-days: 90
